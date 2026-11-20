@@ -2,7 +2,7 @@
   <img src="./web/public/logo.webp" alt="SensorNest logo" width="180" />
 </p>
 
-<h1 align="center">sensornest</h1>
+<h1 align="center">SensorNest</h1>
 
 <p align="center">
   <a href="#english">English</a> · <a href="#português">Português</a> · <a href="#español">Español</a>
