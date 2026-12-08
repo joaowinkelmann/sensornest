@@ -33,7 +33,7 @@ async function bootstrap() {
     .setDescription('API specification for SensorNest')
     .setVersion('v0.1')
     .setExternalDoc('OpenAPI JSON Format', '/sensornest/api/docs-json')
-    .addServer('https://winkels.com.br')
+    .addServer('https://joaowinkelmann.com')
     .setBasePath('/sensornest/api')
     .addBearerAuth()
     .build();
