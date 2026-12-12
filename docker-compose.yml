@@ -14,10 +14,13 @@ services:
     environment:
       - APP_PORT=7772
       - WEB_PORT=7773
+      # Overrides .env: reach the database by service name on the compose network.
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:?set in .env}@sensornest-db:5432/sensornest?schema=public
     env_file:
       - .env
-    volumes:
-      - sensornest-db:/var/lib/postgresql/data
+    depends_on:
+      sensornest-db:
+        condition: service_healthy
     mem_limit: 512m
     memswap_limit: 512m
     healthcheck:
@@ -28,6 +31,24 @@ services:
       start_period: 60s
     restart: unless-stopped
 
-volumes:
+  # "-db" suffix: the minuano backup dumps *-db containers with pg_dumpall.
   sensornest-db:
-    name: sensornest-db
+    image: postgres:17-alpine
+    container_name: sensornest-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: sensornest
+    volumes:
+      - sensornest-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d sensornest"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  sensornest-pgdata:
+    name: sensornest-pgdata
