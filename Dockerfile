@@ -1,4 +1,4 @@
-# SensorNest: API (NestJS) + front (Vue/Quasar) + Postgres interno num container só.
+# SensorNest: API (NestJS) + front (Vue/Quasar). O banco roda no container sensornest-db.
 
 # Stage 1: front estático (base /sensornest/)
 FROM oven/bun:1-alpine AS web-builder
@@ -22,7 +22,7 @@ RUN bun run build
 FROM oven/bun:1-alpine AS runner
 WORKDIR /app
 
-RUN apk add --no-cache postgresql17 postgresql17-client tini
+RUN apk add --no-cache tini
 
 ENV NODE_ENV=production
 
